@@ -1,0 +1,13 @@
+{
+    "strategy": "pull",
+    "interval_ms": 100,
+    "initial_word": "hello",
+    "initial_peer": 0,
+    "peers": {
+        "0": "localhost:50000",
+        "1": "localhost:50001"
+    },
+    "edges": [
+        [0, 1]
+    ]
+}

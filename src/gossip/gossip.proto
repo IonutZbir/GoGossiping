@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package gossip;
+
+option go_package = "go-gossiping/src/gossip";
+
+service Gossip {
+    rpc Push(Rumor) returns (Ack);
+    rpc Pull(PullRequest) returns (Rumor);
+    rpc PushPull(Rumor) returns (Rumor);
+}
+
+message Rumor {
+    string word = 1;
+    int32 sender_id = 2;
+}
+
+message PullRequest {
+    int32 sender_id = 1;
+}
+
+message Ack {}

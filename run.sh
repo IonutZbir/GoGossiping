@@ -19,7 +19,7 @@ trap 'cleanup; exit 0' SIGINT SIGTERM
 
 # Build the application
 echo "Building gossip application..."
-go build -o gossip .
+go build -o build/gossip .
 
 # Create logs directory
 mkdir -p logs
@@ -31,7 +31,7 @@ PEERS=$(jq -r '.peers | keys[]' "$CONFIG")
 for id in $PEERS; do
     echo "Starting node $id..."
 
-    ./gossip --id "$id" --config "$CONFIG" \
+    ./build/gossip --id "$id" --config "$CONFIG" \
         > "logs/node_${id}.log" 2>&1 &
 
     PIDS+=($!)

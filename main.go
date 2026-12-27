@@ -1,10 +1,13 @@
 package main
 
 import (
+	"context"
 	"flag"
-	"fmt"
 	"log"
 	"net"
+	"os"
+	"os/signal"
+	"syscall"
 
 	cl "go-gossiping/src/client"
 	cfg "go-gossiping/src/config"
@@ -23,45 +26,67 @@ var (
 func main() {
 	flag.Parse()
 
+	// Load configuration
 	config, err := cfg.ParseConfig(*configPath)
+	if err != nil {
+		log.Fatalf("[ERROR] could not parse config: %v", err)
+	}
 
+	// Retrieve peer address
 	peerAddress, ok := config.Peers[*id]
 	if !ok {
-		log.Fatalf("No peer found with id: %d", *id)
+		log.Fatalf("[ERROR] no peer found with id: %d", *id)
 	}
 
-	lis, err := net.Listen("tcp", fmt.Sprintf("%s", peerAddress))
-	if err != nil {
-		log.Fatalf("failed to listen: %v", err)
-	}
-	grpcServer := grpc.NewServer()
-
-	/*
-	 1. Create the node
-	 2. Create the ServerGossip with node info
-	 3. Create the ClietGossip with the node info
-	*/
-
+	// Initialize node
 	node, err := nd.NewNode(peerAddress, *id, config)
-
 	if err != nil {
-		log.Fatalf("[Error] %v", err)
+		log.Fatalf("[ERROR] could not initialize node: %v", err)
 	}
+
+	// Initialize TCP listener
+	lis, err := net.Listen("tcp", peerAddress)
+	if err != nil {
+		log.Fatalf("[ERROR] failed to listen: %v", err)
+	}
+
+	// Initialize gRPC server and gossip components
+	grpcServer := grpc.NewServer()
 
 	gossipClient := cl.NewGossipAppClient(node, config)
 	gossipServer := sv.NewGossipServer(node)
 
 	pb.RegisterGossipServer(grpcServer, gossipServer)
 
+	// Create application lifecycle context
+	ctx, cancel := signal.NotifyContext(
+		context.Background(),
+		os.Interrupt,
+		syscall.SIGTERM,
+	)
+	defer cancel()
+
 	gossipServer.GetServerInfo()
 
 	// Start server in a separate goroutine
 	go func() {
+		log.Printf("[INFO] gRPC server listening on %s", peerAddress)
+
 		if err := grpcServer.Serve(lis); err != nil {
-			log.Fatalf("failed to serve: %v", err)
+			log.Printf("[ERROR] failed to serve: %v", err)
+			cancel()
 		}
 	}()
 
 	// Start client in the main goroutine
-	gossipClient.Run()
+	if err := gossipClient.Run(ctx); err != nil {
+		log.Printf("[ERROR] error in client: %v", err)
+	}
+
+	// Graceful shutdown
+	log.Printf("[INFO] shutting down node %d...", *id)
+
+	grpcServer.GracefulStop()
+
+	log.Printf("[INFO] node %d stopped", *id)
 }

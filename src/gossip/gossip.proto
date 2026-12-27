@@ -19,4 +19,6 @@ message PullRequest {
     int32 sender_id = 1;
 }
 
-message Ack {}
+message Ack {
+    int32 sender_id = 1;
+}

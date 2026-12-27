@@ -119,6 +119,7 @@ func (x *PullRequest) GetSenderId() int32 {
 
 type Ack struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	SenderId      int32                  `protobuf:"varint,1,opt,name=sender_id,json=senderId,proto3" json:"sender_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -153,6 +154,13 @@ func (*Ack) Descriptor() ([]byte, []int) {
 	return file_src_gossip_gossip_proto_rawDescGZIP(), []int{2}
 }
 
+func (x *Ack) GetSenderId() int32 {
+	if x != nil {
+		return x.SenderId
+	}
+	return 0
+}
+
 var File_src_gossip_gossip_proto protoreflect.FileDescriptor
 
 const file_src_gossip_gossip_proto_rawDesc = "" +
@@ -162,8 +170,9 @@ const file_src_gossip_gossip_proto_rawDesc = "" +
 	"\x04word\x18\x01 \x01(\tR\x04word\x12\x1b\n" +
 	"\tsender_id\x18\x02 \x01(\x05R\bsenderId\"*\n" +
 	"\vPullRequest\x12\x1b\n" +
-	"\tsender_id\x18\x01 \x01(\x05R\bsenderId\"\x05\n" +
-	"\x03Ack2\x82\x01\n" +
+	"\tsender_id\x18\x01 \x01(\x05R\bsenderId\"\"\n" +
+	"\x03Ack\x12\x1b\n" +
+	"\tsender_id\x18\x01 \x01(\x05R\bsenderId2\x82\x01\n" +
 	"\x06Gossip\x12\"\n" +
 	"\x04Push\x12\r.gossip.Rumor\x1a\v.gossip.Ack\x12*\n" +
 	"\x04Pull\x12\x13.gossip.PullRequest\x1a\r.gossip.Rumor\x12(\n" +

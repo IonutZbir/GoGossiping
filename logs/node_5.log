@@ -1,0 +1,188 @@
+Server State: Node {
+  ID: 5
+  Address: localhost:50005
+  Word: ""
+  Neighbours: [
+    0: localhost:50000
+    1: localhost:50001
+    3: localhost:50003
+    4: localhost:50004
+    7: localhost:50007
+    9: localhost:50009
+    2: localhost:50002
+    6: localhost:50006
+    8: localhost:50008
+  ]
+}
+2026/12/27 08:54:46 [INFO] starting gossip with strategy push and interval 100 ms
+2026/12/27 08:54:46 [INFO] gRPC server listening on localhost:50005
+2026/12/27 08:54:46 [RPC] Push call from node 7
+2026/12/27 08:54:46 [LEARNED] node=5 word="hello" from=7
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [INFO] gRPC channel created for node 6 -> localhost:50006
+2026/12/27 08:54:46 [INFO] sending push to node 6 -> localhost:50006
+2026/12/27 08:54:46 [RPC] Push call from node 3
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [INFO] received ack: from node 6
+2026/12/27 08:54:46 [RPC] Push call from node 6
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [INFO] gRPC channel created for node 4 -> localhost:50004
+2026/12/27 08:54:46 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:46 [RPC] Push call from node 6
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [RPC] Push call from node 8
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [INFO] received ack: from node 4
+2026/12/27 08:54:46 [INFO] gRPC channel created for node 8 -> localhost:50008
+2026/12/27 08:54:46 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:46 [RPC] Push call from node 7
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [RPC] Push call from node 8
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [RPC] Push call from node 6
+2026/12/27 08:54:46 [RPC] Received word=hello
+2026/12/27 08:54:46 [INFO] received ack: from node 8
+2026/12/27 08:54:47 [INFO] gRPC channel created for node 9 -> localhost:50009
+2026/12/27 08:54:47 [INFO] sending push to node 9 -> localhost:50009
+2026/12/27 08:54:47 [RPC] Push call from node 8
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] received ack: from node 9
+2026/12/27 08:54:47 [INFO] gRPC channel created for node 0 -> localhost:50000
+2026/12/27 08:54:47 [INFO] sending push to node 0 -> localhost:50000
+2026/12/27 08:54:47 [RPC] Push call from node 7
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [RPC] Push call from node 6
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [RPC] Push call from node 1
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] received ack: from node 0
+2026/12/27 08:54:47 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:47 [RPC] Push call from node 1
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] received ack: from node 4
+2026/12/27 08:54:47 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:47 [INFO] received ack: from node 4
+2026/12/27 08:54:47 [INFO] sending push to node 9 -> localhost:50009
+2026/12/27 08:54:47 [INFO] received ack: from node 9
+2026/12/27 08:54:47 [RPC] Push call from node 8
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] sending push to node 0 -> localhost:50000
+2026/12/27 08:54:47 [INFO] received ack: from node 0
+2026/12/27 08:54:47 [RPC] Push call from node 2
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] gRPC channel created for node 7 -> localhost:50007
+2026/12/27 08:54:47 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:47 [INFO] received ack: from node 7
+2026/12/27 08:54:47 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:47 [INFO] received ack: from node 8
+2026/12/27 08:54:47 [RPC] Push call from node 6
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [RPC] Push call from node 4
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:47 [INFO] received ack: from node 4
+2026/12/27 08:54:47 [RPC] Push call from node 0
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:47 [RPC] Push call from node 1
+2026/12/27 08:54:47 [RPC] Received word=hello
+2026/12/27 08:54:47 [INFO] received ack: from node 8
+2026/12/27 08:54:48 [RPC] Push call from node 1
+2026/12/27 08:54:48 [RPC] Received word=hello
+2026/12/27 08:54:48 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:48 [INFO] received ack: from node 7
+2026/12/27 08:54:48 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:48 [INFO] received ack: from node 7
+2026/12/27 08:54:48 [INFO] sending push to node 0 -> localhost:50000
+2026/12/27 08:54:48 [INFO] received ack: from node 0
+2026/12/27 08:54:48 [INFO] sending push to node 9 -> localhost:50009
+2026/12/27 08:54:48 [INFO] received ack: from node 9
+2026/12/27 08:54:48 [RPC] Push call from node 2
+2026/12/27 08:54:48 [RPC] Received word=hello
+2026/12/27 08:54:48 [INFO] gRPC channel created for node 2 -> localhost:50002
+2026/12/27 08:54:48 [INFO] sending push to node 2 -> localhost:50002
+2026/12/27 08:54:48 [RPC] Push call from node 0
+2026/12/27 08:54:48 [RPC] Received word=hello
+2026/12/27 08:54:48 [INFO] received ack: from node 2
+2026/12/27 08:54:48 [INFO] sending push to node 6 -> localhost:50006
+2026/12/27 08:54:48 [INFO] received ack: from node 6
+2026/12/27 08:54:48 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:48 [INFO] received ack: from node 7
+2026/12/27 08:54:48 [RPC] Push call from node 1
+2026/12/27 08:54:48 [RPC] Received word=hello
+2026/12/27 08:54:48 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:48 [INFO] received ack: from node 4
+2026/12/27 08:54:48 [INFO] gRPC channel created for node 1 -> localhost:50001
+2026/12/27 08:54:48 [INFO] sending push to node 1 -> localhost:50001
+2026/12/27 08:54:48 [RPC] Push call from node 2
+2026/12/27 08:54:48 [RPC] Received word=hello
+2026/12/27 08:54:48 [INFO] received ack: from node 1
+2026/12/27 08:54:48 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:48 [INFO] received ack: from node 8
+2026/12/27 08:54:49 [INFO] gRPC channel created for node 3 -> localhost:50003
+2026/12/27 08:54:49 [INFO] sending push to node 3 -> localhost:50003
+2026/12/27 08:54:49 [RPC] Push call from node 7
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] received ack: from node 3
+2026/12/27 08:54:49 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:49 [RPC] Push call from node 3
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] received ack: from node 8
+2026/12/27 08:54:49 [RPC] Push call from node 0
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] sending push to node 8 -> localhost:50008
+2026/12/27 08:54:49 [INFO] received ack: from node 8
+2026/12/27 08:54:49 [INFO] sending push to node 6 -> localhost:50006
+2026/12/27 08:54:49 [INFO] received ack: from node 6
+2026/12/27 08:54:49 [RPC] Push call from node 6
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] sending push to node 4 -> localhost:50004
+2026/12/27 08:54:49 [INFO] received ack: from node 4
+2026/12/27 08:54:49 [RPC] Push call from node 0
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:49 [INFO] received ack: from node 7
+2026/12/27 08:54:49 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:49 [INFO] received ack: from node 7
+2026/12/27 08:54:49 [RPC] Push call from node 8
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] sending push to node 2 -> localhost:50002
+2026/12/27 08:54:49 [RPC] Push call from node 2
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] received ack: from node 2
+2026/12/27 08:54:49 [INFO] sending push to node 1 -> localhost:50001
+2026/12/27 08:54:49 [RPC] Push call from node 1
+2026/12/27 08:54:49 [RPC] Received word=hello
+2026/12/27 08:54:49 [INFO] received ack: from node 1
+2026/12/27 08:54:49 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:49 [INFO] received ack: from node 7
+2026/12/27 08:54:50 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:50 [INFO] received ack: from node 7
+2026/12/27 08:54:50 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:50 [INFO] received ack: from node 7
+2026/12/27 08:54:50 [RPC] Push call from node 8
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] sending push to node 3 -> localhost:50003
+2026/12/27 08:54:50 [RPC] Push call from node 7
+2026/12/27 08:54:50 [INFO] received ack: from node 3
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [RPC] Push call from node 8
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] sending push to node 0 -> localhost:50000
+2026/12/27 08:54:50 [INFO] received ack: from node 0
+2026/12/27 08:54:50 [RPC] Push call from node 7
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [RPC] Push call from node 6
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] sending push to node 7 -> localhost:50007
+2026/12/27 08:54:50 [RPC] Push call from node 2
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] received ack: from node 7
+2026/12/27 08:54:50 [RPC] Push call from node 8
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] sending push to node 0 -> localhost:50000
+2026/12/27 08:54:50 [INFO] received ack: from node 0
+2026/12/27 08:54:50 [RPC] Push call from node 3
+2026/12/27 08:54:50 [RPC] Received word=hello
+2026/12/27 08:54:50 [INFO] shutting down node 5...
+2026/12/27 08:54:50 [INFO] node 5 stopped

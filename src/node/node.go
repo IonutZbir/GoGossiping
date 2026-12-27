@@ -2,6 +2,7 @@ package node
 
 import (
 	"fmt"
+	"log"
 	"math/rand"
 	"strings"
 	"sync"
@@ -16,7 +17,7 @@ type Node struct {
 	neighbours      map[int]string
 	neighboursSlice []int
 	mu              sync.RWMutex
-	SenderId        int
+	learnedFrom     int
 }
 
 func NewNode(peerAddress string, id int, config *cfg.Config) (*Node, error) {
@@ -56,12 +57,24 @@ func (nd *Node) SetWord(word string, senderId int) {
 
 	if nd.word == "" && word != "" {
 		nd.word = word
-		nd.SenderId = senderId
+		nd.learnedFrom = senderId
+
+		log.Printf("[LEARNED] node=%d word=%q from=%d", nd.Id, word, senderId)
 	}
 }
 
-func (nd *Node) AddNeighbour(id int, neighAddress string) {
-	nd.neighbours[id] = neighAddress
+func (nd *Node) ExchangeWord(word string, senderId int) string {
+	nd.mu.Lock()
+	defer nd.mu.Unlock()
+	prevWord := nd.word
+	if nd.word == "" && word != "" {
+		nd.word = word
+		nd.learnedFrom = senderId
+
+		log.Printf("[LEARNED] node=%d word=%q from=%d", nd.Id, word, senderId)
+	}
+
+	return prevWord
 }
 
 func (nd *Node) GetNeighbour(id int) (string, error) {
@@ -89,7 +102,7 @@ func (nd *Node) String() string {
 	fmt.Fprintf(&sb, "Node {\n")
 	fmt.Fprintf(&sb, "  ID: %v\n", nd.Id)
 	fmt.Fprintf(&sb, "  Address: %s\n", nd.PeerAddress)
-	fmt.Fprintf(&sb, "  Word: %q\n", nd.word)
+	fmt.Fprintf(&sb, "  Word: %q\n", nd.GetWord())
 	fmt.Fprintf(&sb, "  Neighbours: [\n")
 
 	for id, peer := range nd.neighbours {

@@ -66,7 +66,7 @@ func main() {
 	)
 	defer cancel()
 
-	gossipServer.GetServerInfo()
+	// gossipServer.GetServerInfo()
 
 	// Start server in a separate goroutine
 	go func() {
